@@ -331,6 +331,17 @@ main,
   color: var(--accent-contrast);
 }
 
+/* Auto selected under system light only. Day, Night, and system dark keep --accent. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .seg.theme-switch button[data-theme-set="system"][aria-pressed="true"],
+  :root:not([data-theme]) .seg.theme-switch button[data-theme-set="system"][aria-pressed="true"]:hover,
+  :root:not([data-theme]) .seg.theme-switch button[data-theme-set="system"][aria-pressed="true"]:focus-visible {
+    background: #000;
+    border-color: #000;
+    color: var(--accent-contrast);
+  }
+}
+
 main {
   padding-top: var(--s-6);
   padding-bottom: var(--s-4);
