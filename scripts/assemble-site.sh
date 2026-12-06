@@ -13,6 +13,7 @@ cp "$root/favicon.svg" "$out/favicon.svg"
 cp "$root/fonts/"*.woff2 "$out/fonts/"
 cp "$root/fonts/OFL.txt" "$out/fonts/OFL.txt"
 : > "$out/.nojekyll"
+test -f "$out/.nojekyll"
 
 test -f "$out/index.html"
 test -f "$out/css/home.css"
