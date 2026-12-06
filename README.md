@@ -29,4 +29,4 @@ The header control stores `day`, `night`, or `system` in `localStorage` under th
 
 ## Font
 
-[Inter](https://github.com/rsms/inter) is included as a variable font under the SIL Open Font License. See [`fonts/OFL.txt`](fonts/OFL.txt).
+Page titles and the short foyer rows use Cormorant Garamond. Chrome and body copy use Plus Jakarta Sans. Chinese text falls through to Noto Sans SC or PingFang SC when those faces are installed; this foyer does not ship a CJK file. Both webfonts are Latin subsets under the SIL Open Font License. See [`fonts/OFL.txt`](fonts/OFL.txt).
