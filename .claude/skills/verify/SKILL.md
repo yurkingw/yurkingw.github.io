@@ -153,7 +153,7 @@ echo "assemble and pages workflow text ok"
 
 ## 2. 三件套结构与引用路径一致性
 
-确认产品、设计、威胁模型与本技能存在，含约定章节，引用的仓内路径真实存在，且这四份文件不含私密本机路径前缀：
+确认产品、设计、威胁模型与本技能存在，含约定章节。引用路径只扫描围栏代码块之外的行内反引号，避免代码块里的反引号打乱配对；这些仓内路径必须真实存在。这四份文件也不得含私密本机路径前缀：
 
 ```bash
 set -euo pipefail
@@ -215,10 +215,21 @@ required_paths = [
 ]
 missing = [rel for rel in required_paths if not Path(rel).exists()]
 
-blob = "\n".join([product, design, threat, skill])
+def strip_fenced_blocks(text: str) -> str:
+    kept = []
+    in_fence = False
+    for line in text.splitlines(True):
+        if line.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            kept.append(line)
+    return "".join(kept)
+
 cited = set()
-for match in re.finditer(r"`([^`]+)`", blob):
-    cited.add(match.group(1).strip())
+for text in (product, design, threat, skill):
+    for match in re.finditer(r"`([^`]+)`", strip_fenced_blocks(text)):
+        cited.add(match.group(1).strip())
 
 def looks_like_repo_path(value: str) -> bool:
     if not value or "://" in value or "<" in value or "*" in value or " " in value:
